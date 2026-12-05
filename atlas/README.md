@@ -1,19 +1,14 @@
 # ai-rpg-stage: how it works
 
-Mapped at 2026-12-05 from commit 65932c4 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 330dee6 by Atlas 1.28.0.
 
 ## What this is
 
 12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2026-11-24 (35725b3)
+## What changed since 2026-12-05 (65932c4)
 
-- ci now also runs tests/test_actor_gate.gd, tests/test_cross_repo_play.gd, tests/test_event_manifest.gd and 1 more.
-- README.md is now read by tests/test_profile_policy.gd.
-- client/event_manifest.json is now read by tests/test_event_manifest.gd.
-- fixtures/handled_events_replay.json is now read by tests/test_event_manifest.gd.
-- And 1 more new writer or reader of a place.
-- 10 files added and 31 changed content, across 8 parts.
+Nothing structural changed since 2026-12-05; 1 file changed content.
 
 ## What comes in
 
@@ -77,7 +72,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write audio/, docs/, the repository root and site/; 3 writes with paths built at run time may land here.
+People write the repository root and site/. The data in audio/ and docs/ is written by no code this map names; 3 writes with paths built at run time may land here.
 
 - **.github/upstream-pins.env** is written by .github/workflows/bump-upstream-pins.yml, and by people: 8 of its 8 commits in the window are theirs.
 
