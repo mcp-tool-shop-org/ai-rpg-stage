@@ -9,15 +9,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c1b51ffed8218c9b349b5468e4ef145a17d6958c9a20880d3bce0971a105045b",
+          "hash": "0f5eca37fbc4489bd27a1463939f5e16aceff29820704a0279f90364b8e70abc",
           "path": ".github/upstream-pins.env"
         },
         {
-          "hash": "b22f00ae92649fd12d4cc23484c1fe6b1267a0ec31e628a7d5e63b3c42e272e0",
+          "hash": "39f36420969087c9081d2a4703de8b3a4bb6c4dd5c80639dd63cfca494b984d2",
           "path": ".github/workflows/bump-upstream-pins.yml"
         },
         {
-          "hash": "bc08fab23dae78b2cd6a69763e1b16d45ea5379519ed3c344e93bea43d806411",
+          "hash": "688b331e2c3256870318bd2b0bd05904ce465020826cf43fa0e6b1fdc0b0c7f5",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -2360,6 +2360,10 @@
           "path": "client/event_bus.gd.uid"
         },
         {
+          "hash": "80b4938def5e672fda59efc248e9cbef6c3b77d71e85844f34e0470514f52b0c",
+          "path": "client/event_manifest.json"
+        },
+        {
           "exports": [
             "canvas_texture",
             "load_pack"
@@ -2399,6 +2403,8 @@
             "current_tick",
             "detach",
             "halt_reason",
+            "handshake",
+            "has_baseline",
             "hash_for_tick",
             "is_attached",
             "is_halted",
@@ -2407,6 +2413,7 @@
             "mirror_digest",
             "mirror_state",
             "mismatch_log",
+            "player_id",
             "received_byte_count",
             "received_digest",
             "record_received_bytes",
@@ -2416,7 +2423,7 @@
             "total_resyncs",
             "verify_position"
           ],
-          "hash": "2b51c4fe828b8b135628ab47f1ca760cfe0922cc85c30df2f71883b05887788f",
+          "hash": "a75f7644c7035ba11b7df1696bc44774f6a35a4f0ffc085f67292c0316651357",
           "importsFiles": [
             "client/framing.gd",
             "client/state_digest.gd"
@@ -2427,7 +2434,7 @@
               "calls": [
                 {
                   "branch": "msg.has(\"method\")",
-                  "line": 628,
+                  "line": 670,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2444,7 +2451,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2461,7 +2468,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2478,7 +2485,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2495,7 +2502,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2504,7 +2511,7 @@
                   "via": "_write"
                 },
                 {
-                  "line": 317,
+                  "line": 338,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2513,7 +2520,7 @@
                   "via": "_apply_commit_result"
                 },
                 {
-                  "line": 460,
+                  "line": 502,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2522,7 +2529,7 @@
                   "via": "_verify_mirror_after_submit"
                 },
                 {
-                  "line": 462,
+                  "line": 504,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2531,7 +2538,7 @@
                   "via": "_verify_mirror_after_submit"
                 },
                 {
-                  "line": 497,
+                  "line": 539,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2540,7 +2547,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 498,
+                  "line": 540,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2549,7 +2556,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 500,
+                  "line": 542,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2558,7 +2565,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 515,
+                  "line": 557,
                   "name": "try_canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2575,7 +2582,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2584,7 +2591,7 @@
                   "via": "_write"
                 },
                 {
-                  "line": 317,
+                  "line": 338,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2593,7 +2600,7 @@
                   "via": "_apply_commit_result"
                 },
                 {
-                  "line": 460,
+                  "line": 502,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2602,7 +2609,7 @@
                   "via": "_verify_mirror_after_submit"
                 },
                 {
-                  "line": 462,
+                  "line": 504,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2611,7 +2618,7 @@
                   "via": "_verify_mirror_after_submit"
                 },
                 {
-                  "line": 497,
+                  "line": 539,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2620,7 +2627,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 498,
+                  "line": 540,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2629,7 +2636,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 500,
+                  "line": 542,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2638,7 +2645,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 515,
+                  "line": 557,
                   "name": "try_canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2655,7 +2662,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2664,7 +2671,7 @@
                   "via": "_write"
                 },
                 {
-                  "line": 322,
+                  "line": 343,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2673,7 +2680,7 @@
                   "via": "_replace_mirror_from_snapshot"
                 },
                 {
-                  "line": 540,
+                  "line": 582,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2682,7 +2689,7 @@
                   "via": "_verify_snapshot_digest"
                 },
                 {
-                  "line": 541,
+                  "line": 583,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2692,7 +2699,7 @@
                 },
                 {
                   "branch": "not bool(fresh_json.get(\"ok\", false)) or snap_expected.is_e…",
-                  "line": 545,
+                  "line": 587,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2709,7 +2716,7 @@
             {
               "calls": [
                 {
-                  "line": 317,
+                  "line": 338,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2725,7 +2732,7 @@
             {
               "calls": [
                 {
-                  "line": 322,
+                  "line": 343,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2741,7 +2748,7 @@
             {
               "calls": [
                 {
-                  "line": 381,
+                  "line": 406,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2757,7 +2764,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2766,7 +2773,7 @@
                   "via": "_write"
                 },
                 {
-                  "line": 432,
+                  "line": 471,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2774,7 +2781,7 @@
                   }
                 },
                 {
-                  "line": 435,
+                  "line": 474,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2783,7 +2790,7 @@
                 },
                 {
                   "branch": "drift_reason.is_empty()",
-                  "line": 322,
+                  "line": 343,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2793,7 +2800,7 @@
                 },
                 {
                   "branch": "drift_reason.is_empty()",
-                  "line": 540,
+                  "line": 582,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2803,7 +2810,7 @@
                 },
                 {
                   "branch": "drift_reason.is_empty()",
-                  "line": 541,
+                  "line": 583,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2813,7 +2820,7 @@
                 },
                 {
                   "branch": "drift_reason.is_empty()",
-                  "line": 545,
+                  "line": 587,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2822,7 +2829,7 @@
                   "via": "_verify_snapshot_digest"
                 },
                 {
-                  "line": 497,
+                  "line": 539,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2831,7 +2838,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 498,
+                  "line": 540,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2840,7 +2847,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 500,
+                  "line": 542,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2849,7 +2856,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 515,
+                  "line": 557,
                   "name": "try_canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2866,7 +2873,7 @@
             {
               "calls": [
                 {
-                  "line": 460,
+                  "line": 502,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2874,7 +2881,7 @@
                   }
                 },
                 {
-                  "line": 462,
+                  "line": 504,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2882,7 +2889,7 @@
                   }
                 },
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -2891,7 +2898,7 @@
                   "via": "_write"
                 },
                 {
-                  "line": 497,
+                  "line": 539,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2900,7 +2907,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 498,
+                  "line": 540,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2909,7 +2916,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 500,
+                  "line": 542,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2918,7 +2925,7 @@
                   "via": "_handle_mismatch_with_snapshot"
                 },
                 {
-                  "line": 515,
+                  "line": 557,
                   "name": "try_canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2935,7 +2942,7 @@
             {
               "calls": [
                 {
-                  "line": 497,
+                  "line": 539,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -2943,7 +2950,7 @@
                   }
                 },
                 {
-                  "line": 498,
+                  "line": 540,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2951,7 +2958,7 @@
                   }
                 },
                 {
-                  "line": 500,
+                  "line": 542,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -2959,7 +2966,7 @@
                   }
                 },
                 {
-                  "line": 515,
+                  "line": 557,
                   "name": "try_canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2975,7 +2982,7 @@
             {
               "calls": [
                 {
-                  "line": 540,
+                  "line": 582,
                   "name": "try_canonical_json",
                   "receiver": "StateDigest",
                   "target": {
@@ -2983,7 +2990,7 @@
                   }
                 },
                 {
-                  "line": 541,
+                  "line": 583,
                   "name": "canonical_state_hash",
                   "receiver": "StateDigest",
                   "target": {
@@ -2992,7 +2999,7 @@
                 },
                 {
                   "branch": "not bool(fresh_json.get(\"ok\", false)) or snap_expected.is_e…",
-                  "line": 545,
+                  "line": 587,
                   "name": "first_diff_offset",
                   "receiver": "StateDigest",
                   "target": {
@@ -3008,7 +3015,7 @@
             {
               "calls": [
                 {
-                  "line": 588,
+                  "line": 630,
                   "name": "encode",
                   "receiver": "Framing",
                   "target": {
@@ -3025,7 +3032,7 @@
               "calls": [
                 {
                   "branch": "msg.has(\"method\")",
-                  "line": 628,
+                  "line": 670,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -3042,7 +3049,7 @@
             {
               "calls": [
                 {
-                  "line": 628,
+                  "line": 670,
                   "name": "apply_patches",
                   "receiver": "StateDigest",
                   "target": {
@@ -3116,7 +3123,7 @@
       "name": "client",
       "origin": "authored",
       "role": "code",
-      "testedBy": 13,
+      "testedBy": 17,
       "unresolvedSites": 0
     },
     {
@@ -3210,6 +3217,10 @@
       "externals": 0,
       "files": [
         {
+          "hash": "45ba2daf6ca1bd41cc7be93e74142f4cbf2184130b8035d18f5101a7274906cf",
+          "path": "fixtures/handled_events_replay.json"
+        },
+        {
           "hash": "403b2bc4c02d2c040bf463a05db910c924b969a1c4c8b802a1caf08fc8b4b7e0",
           "path": "fixtures/harbour-occupancy.json"
         },
@@ -3218,7 +3229,7 @@
           "path": "fixtures/pack.json"
         },
         {
-          "hash": "9105796d7127ad6b4e1f6d588d830c7e6be1771c2994dc44e62978541058c6a7",
+          "hash": "c46010bc7f60bcaf39a718f533bfab4a8bdd686a5760b58e486ceefb9f52268b",
           "path": "fixtures/salt-road.manifest.json"
         },
         {
@@ -3237,7 +3248,7 @@
       "name": "fixtures",
       "origin": "generated",
       "role": "data",
-      "testedBy": 4,
+      "testedBy": 8,
       "unresolvedSites": 0
     },
     {
@@ -3257,7 +3268,11 @@
           "path": ".gitignore"
         },
         {
-          "hash": "76d819ded409b3b823f0037b630316f9192eaf5a43cf3a7c87d6e5fb4540b79a",
+          "hash": "14f9f7129ec4ec7b04d1102dc547af88f58b7e2c1b449652bbc457a012a81899",
+          "path": ".polyglot-pins.json"
+        },
+        {
+          "hash": "2603bd6d10e44f53fce943d26f4f15ec92b294cf1833aa8baed15f9f57354ed1",
           "path": "CHANGELOG.md"
         },
         {
@@ -3265,51 +3280,51 @@
           "path": "LICENSE"
         },
         {
-          "hash": "949fb1c5c0eb58c9f456aa4445f171e5d866a14314658584c5d4af0befccc511",
+          "hash": "78fa10943586344f01e0860fcda2fe17b3e2d4757674dffa14f9377b6130d348",
           "path": "README.es.md"
         },
         {
-          "hash": "d0161fa6fefd6781eb34de84faa290eab297e2b2a72016aa5dfd68c822ba3700",
+          "hash": "07074cb8219b305913682138f65359632749e0d74ae2c7a9d1de859fb8facade",
           "path": "README.fr.md"
         },
         {
-          "hash": "d163388087466b48a3f20a61ad7af300792ded0bef3a17f2101ef927ccad685c",
+          "hash": "c791923ef4596bcddd7a43f3873b9086efeedc1c8a68110f89e0c94928406e94",
           "path": "README.hi.md"
         },
         {
-          "hash": "7dcac12e6801fab3797086b4e6fc9c98b3e908a6c60823f04158d4916dbce905",
+          "hash": "0fca5d1ad1c891f6ffe62596ee1f1a4c2ccc820aad9482ab7cef48c66d9c2956",
           "path": "README.it.md"
         },
         {
-          "hash": "0a9c433c7f0b547617a61e9e2eeed2f15187019bbe91e0c9f9c5cdcde0c1433f",
+          "hash": "c5ba3c1bb78679bf5f83abdf7a03a291295084247434e03b380278e8b491e818",
           "path": "README.ja.md"
         },
         {
-          "hash": "b2b065b2b3cae2961583dabef4e0751b91bced9c81d4e4b8e82cd3d7d40bf6a8",
+          "hash": "d84276d0adcc3599797e0bf34a4b71228ece934d06a78660005be9cf8febb055",
           "path": "README.md"
         },
         {
-          "hash": "484302c7c7fdb1c44a592d3670c750a798505aad18e270adb3c27684d580cad1",
+          "hash": "a4e178b2b1a469aa49f29ed235a0cbd465ed5bda6478d683ea9910d0a59053a2",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "9d168000d18ec69ce69b984c75835a666e33695f98b789bed819254ef19cfc1a",
+          "hash": "0341246883784f95d95f4292915c91630e61e203fbb6d87f5d0a3701a781b0b5",
           "path": "README.zh.md"
         },
         {
-          "hash": "0830b40625ad05e98e29b780470b8201b88473e4d76778e8ad9e938917c9ce9c",
+          "hash": "4d9cb920e08f723e3a5ea0dfcbccf93c14573161faba7756e55931066ec16475",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "07ba9be181bcad1a35491a06cbfcea599415792b7bfb551d9fb3789d58b7dcb2",
+          "hash": "814602b288f4d47deb97fed4bb6904832c9780ea322600e163f5f63f9875c43c",
           "path": "SECURITY.md"
         },
         {
-          "hash": "f3f92f4e924029df40a511987f91bf68ccc7c8ceeaf355388933b87ad6aa3159",
+          "hash": "0418dc2c3d82b116f6d8e1adca5b37d29ba63e6d0c633ae7cd5b77d03d9bb424",
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "f4d9b6951c0ee1a1a0ae9e749489affeee04f6e4c7dadaee85dee2775e52d62b",
+          "hash": "9c3fc87545e82193776fe449d67dde1b89842950c093e68f3f2ae8e37d143778",
           "path": "project.godot"
         },
         {
@@ -3340,7 +3355,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "797f387f3db250ed2a1e01843a98963e1607b2739a1c2503f26dd85fab3ec4d8",
+          "hash": "141a3971f77734c1ccf839a06b214b101e5573d186bcb0e35b9d9472e289dcf4",
           "path": "site/package-lock.json"
         },
         {
@@ -3369,7 +3384,7 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "5600e8f1590e56c20db3c7b66090545deee63ad23906d1ff53b624cc169671ed",
+          "hash": "e819bb453625a63d32147a534aefdff2667836936732b27d062aa85d3ce43d4e",
           "path": "site/src/content/docs/handbook/attach.md"
         },
         {
@@ -3377,7 +3392,7 @@
           "path": "site/src/content/docs/handbook/dimetric.md"
         },
         {
-          "hash": "58cbf66634c3318410c504d7921e29cee85a88f3277f276fde41d935bd2d66c2",
+          "hash": "c74d15a807e25c18243eb0259b0c5547ddbd0b6836cfc56783b22de9dcd09688",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -3389,7 +3404,7 @@
           "path": "site/src/content/docs/handbook/levers.md"
         },
         {
-          "hash": "83d73d2dae9b78763dc54485d096921cb8e7b97531f32a0db6e76ad39e36e45c",
+          "hash": "0b62e4c6848e3964da73a6406ec0a06fbe3f7be4604e3baa179c3112afaccac5",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -3406,7 +3421,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "e77cba4383c04b584b648cd340b9112b46393dfab068d2f94340bb908b65115f",
+          "hash": "994e458f876ad48c8df6e796a3d8b3c4a0458fd9d0da1eacf07015c426fa2826",
           "path": "site/src/site-config.ts"
         },
         {
@@ -3436,7 +3451,7 @@
       "dynamicReads": 8,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 0,
+      "dynamicWrites": 1,
       "entryPoints": [
         "stage/diorama.tscn"
       ],
@@ -4292,7 +4307,11 @@
         {
           "entry": "_ready",
           "entryRule": 1,
-          "hash": "ca8b58ff69c08f6abf6b5652359c75edace6d2085c6e4213c35c121c4c3d47d6",
+          "exports": [
+            "is_syncing",
+            "sidecar_stderr_offset"
+          ],
+          "hash": "49d5321bf15d43635eebe0d9b6b1d07ba59ae829cb17fb8462024cb29a0e5c3e",
           "importsFiles": [
             "client/event_bus.gd",
             "client/network_client.gd",
@@ -4303,7 +4322,7 @@
             {
               "calls": [
                 {
-                  "line": 77,
+                  "line": 79,
                   "name": "new",
                   "receiver": "EventBus",
                   "target": {
@@ -4312,7 +4331,7 @@
                   "via": "_attach"
                 },
                 {
-                  "line": 81,
+                  "line": 83,
                   "name": "new",
                   "receiver": "NetworkClient",
                   "target": {
@@ -4321,7 +4340,7 @@
                   "via": "_attach"
                 },
                 {
-                  "line": 86,
+                  "line": 88,
                   "name": "new",
                   "receiver": "Session",
                   "target": {
@@ -4338,7 +4357,7 @@
             {
               "calls": [
                 {
-                  "line": 77,
+                  "line": 79,
                   "name": "new",
                   "receiver": "EventBus",
                   "target": {
@@ -4346,7 +4365,7 @@
                   }
                 },
                 {
-                  "line": 81,
+                  "line": 83,
                   "name": "new",
                   "receiver": "NetworkClient",
                   "target": {
@@ -4354,7 +4373,7 @@
                   }
                 },
                 {
-                  "line": 86,
+                  "line": 88,
                   "name": "new",
                   "receiver": "Session",
                   "target": {
@@ -4383,12 +4402,16 @@
             "ingest_pack_intake",
             "ingest_sidecar_stderr",
             "is_halted",
+            "is_synced",
+            "is_syncing",
+            "player_id",
             "player_zone",
             "report_startup_refusal",
+            "set_player_id",
             "setup",
             "walk_to"
           ],
-          "hash": "5df6aba4151ed00ed47d23c509728836db4e1760b986f0fca737346a2b0b2593",
+          "hash": "fe8d3a24add2f6fc5f3e62bab76878ab8c58a1bee6a29be99c624194956cb33f",
           "importsFiles": [
             "client/tick_queue.gd",
             "stage/felt_juice.gd",
@@ -4401,7 +4424,7 @@
             {
               "calls": [
                 {
-                  "line": 93,
+                  "line": 94,
                   "name": "new",
                   "receiver": "TickQueue",
                   "target": {
@@ -4409,7 +4432,7 @@
                   }
                 },
                 {
-                  "line": 96,
+                  "line": 97,
                   "name": "new",
                   "receiver": "FeltMixer",
                   "target": {
@@ -4417,7 +4440,7 @@
                   }
                 },
                 {
-                  "line": 99,
+                  "line": 100,
                   "name": "new",
                   "receiver": "FeltJuice",
                   "target": {
@@ -4425,7 +4448,7 @@
                   }
                 },
                 {
-                  "line": 102,
+                  "line": 103,
                   "name": "new",
                   "receiver": "FeltVoice",
                   "target": {
@@ -4441,7 +4464,7 @@
             {
               "calls": [
                 {
-                  "line": 415,
+                  "line": 471,
                   "name": "face",
                   "receiver": "SpriteBinder",
                   "target": {
@@ -4458,7 +4481,7 @@
             {
               "calls": [
                 {
-                  "line": 275,
+                  "line": 331,
                   "name": "attach",
                   "receiver": "SpriteBinder",
                   "target": {
@@ -4475,7 +4498,7 @@
             {
               "calls": [
                 {
-                  "line": 275,
+                  "line": 331,
                   "name": "attach",
                   "receiver": "SpriteBinder",
                   "target": {
@@ -4491,7 +4514,7 @@
             {
               "calls": [
                 {
-                  "line": 415,
+                  "line": 471,
                   "name": "face",
                   "receiver": "SpriteBinder",
                   "target": {
@@ -4535,7 +4558,7 @@
       "name": "stage",
       "origin": "authored",
       "role": "code",
-      "testedBy": 15,
+      "testedBy": 19,
       "unresolvedSites": 0
     },
     {
@@ -4546,6 +4569,58 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "exports": [
+            "run_async"
+          ],
+          "hash": "207df407d308daa5a1191434a07a1479e1da2ae8b1d7b26adc5fc1b25ba28a16",
+          "importOrder": [
+            "tools/sidecar_harness.gd",
+            "client/framing.gd",
+            "client/state_digest.gd",
+            "client/network_client.gd",
+            "client/event_bus.gd",
+            "stage/diorama.gd",
+            "stage/session.gd"
+          ],
+          "importsFiles": [
+            "client/event_bus.gd",
+            "client/framing.gd",
+            "client/network_client.gd",
+            "client/state_digest.gd",
+            "stage/diorama.gd",
+            "stage/session.gd",
+            "tools/sidecar_harness.gd"
+          ],
+          "path": "tests/test_actor_gate.gd"
+        },
+        {
+          "exports": [
+            "run_async"
+          ],
+          "hash": "1fe54591d1cd7c804252c22a5716555aa6699288682c5bd81cd538a82e7bad14",
+          "importOrder": [
+            "tools/sidecar_harness.gd",
+            "tools/test_case.gd",
+            "stage/diorama.gd",
+            "stage/session.gd",
+            "client/network_client.gd",
+            "client/event_bus.gd"
+          ],
+          "importsFiles": [
+            "client/event_bus.gd",
+            "client/network_client.gd",
+            "stage/diorama.gd",
+            "stage/session.gd",
+            "tools/sidecar_harness.gd",
+            "tools/test_case.gd"
+          ],
+          "path": "tests/test_cross_repo_play.gd"
+        },
+        {
+          "hash": "311a1248b83ab3a10b273b117dca4c1aea14508267b5236188f904b254142c58",
+          "path": "tests/test_cross_repo_play.gd.uid"
+        },
         {
           "exports": [
             "run_async"
@@ -4568,6 +4643,56 @@
         {
           "hash": "ee30c915076707ec658557307299b21d659f1ca9991ed6c41a8b24f614de74a7",
           "path": "tests/test_diorama.gd.uid"
+        },
+        {
+          "exports": [
+            "parse_engine_event_types_source",
+            "run_async",
+            "validate_manifest"
+          ],
+          "hash": "9ea201efcf2c80f23005e9626f2e8431b08eee9d4c5d40e05ae773ec8b20e585",
+          "importOrder": [
+            "tools/sidecar_harness.gd",
+            "stage/diorama.gd",
+            "client/network_client.gd",
+            "client/event_bus.gd",
+            "stage/session.gd"
+          ],
+          "importsFiles": [
+            "client/event_bus.gd",
+            "client/network_client.gd",
+            "stage/diorama.gd",
+            "stage/session.gd",
+            "tools/sidecar_harness.gd"
+          ],
+          "path": "tests/test_event_manifest.gd"
+        },
+        {
+          "hash": "c3fc5cc2d3e94f3de6907032643fdaf3992777ce442a678e912e8d71bca6f1c1",
+          "path": "tests/test_event_manifest.gd.uid"
+        },
+        {
+          "exports": [
+            "run_async"
+          ],
+          "hash": "28908e921ebf7de6896c4a834eaacb8f7af85b9064e106df267122748758926b",
+          "importOrder": [
+            "stage/diorama.gd",
+            "client/network_client.gd",
+            "client/event_bus.gd",
+            "stage/session.gd"
+          ],
+          "importsFiles": [
+            "client/event_bus.gd",
+            "client/network_client.gd",
+            "stage/diorama.gd",
+            "stage/session.gd"
+          ],
+          "path": "tests/test_fallback_rendering.gd"
+        },
+        {
+          "hash": "80c2fd5fdf92d3b6a2e314f5e2ab8c332d437803003c26a9789ccd0e8977dc0f",
+          "path": "tests/test_fallback_rendering.gd.uid"
         },
         {
           "exports": [
@@ -4671,7 +4796,7 @@
           "exports": [
             "run_async"
           ],
-          "hash": "cfadb9de462bda98e9655af79950788ad6d7698383f8b72349f288e095d2defc",
+          "hash": "148578471d3abfbd8772c633ab1fdd63c1e8676c88271c0cfaa4702f33edc80e",
           "importOrder": [
             "tools/sidecar_harness.gd",
             "stage/diorama.gd",
@@ -4696,7 +4821,7 @@
           "exports": [
             "run_async"
           ],
-          "hash": "a729ec7a94d9c9271e116b7a77b8a63b624b98694dba9f3b1e802db64a11c63d",
+          "hash": "8203390fe345d3af7c1aba1431fe0c2431bc080927e5eea252e4fbdc0c79ed0a",
           "importOrder": [
             "tools/sidecar_harness.gd",
             "client/network_client.gd",
@@ -4737,7 +4862,7 @@
           "exports": [
             "run_async"
           ],
-          "hash": "3d0101df91461428c89dd39ad89245074eac1594bbe9383c06b22119db69d866",
+          "hash": "97a554401b815aed619d1a28b8cddd883f320acef79580c0a1f45d659e0566b4",
           "importOrder": [
             "tools/sidecar_harness.gd",
             "client/state_digest.gd",
@@ -4782,7 +4907,7 @@
           "exports": [
             "run_async"
           ],
-          "hash": "020e4c816c05f8d70857054bf0b436bc1a5449f6b87a245976f3a6de5e98fa02",
+          "hash": "d54ff0e7a2f97a6c19fb6e4e460e7be2d2420b0aca8cfbd228a6cb9f262bfe50",
           "importOrder": [
             "tools/sidecar_harness.gd",
             "client/network_client.gd",
@@ -4900,10 +5025,10 @@
             {
               "in": "cleanupStderrLog",
               "kind": "catch",
-              "line": 120
+              "line": 121
             }
           ],
-          "hash": "e3a0b3f95471c26ac8b79e2032b7a7d98157a0dac5e47f5399fb6c11f7627e1a",
+          "hash": "4fa50f4c974ffd4d2dbff8481df878063d423fcc95b83539a826b5d48775c77b",
           "path": "tools/play.mjs"
         },
         {
@@ -4920,6 +5045,7 @@
         {
           "exports": [
             "bin_path",
+            "choose_unresolved_profile_mode",
             "cleanup_stderr_file",
             "effective_unresolved_profile_mode",
             "find_engine_dir",
@@ -4930,7 +5056,7 @@
             "stderr_text",
             "stop"
           ],
-          "hash": "8993bcf823899e4c99fa93e58f16d2b47a5bf7aeee81e0be0605f6ec246391bd",
+          "hash": "247f97b05deb4fb27e883b0ee5c16c83976ba3bef6d149dd3f2bd89e1d57cc50",
           "path": "tools/sidecar_harness.gd"
         },
         {
@@ -4985,7 +5111,7 @@
       "outsideReads": 2,
       "outsideWrites": 2,
       "role": "code",
-      "testedBy": 4,
+      "testedBy": 7,
       "unresolvedNamed": [
         {
           "path": "tools/sidecar_spawn.mjs",
@@ -5270,7 +5396,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 13
+          "files": 17
         },
         {
           "boundary": "tools",
@@ -5282,7 +5408,7 @@
           "depth": 1,
           "enters": {
             "file": "client/framing.gd",
-            "from": "tests/test_framing.gd"
+            "from": "tests/test_actor_gate.gd"
           },
           "files": 6
         },
@@ -5291,7 +5417,7 @@
           "depth": 1,
           "enters": {
             "file": "stage/diorama.gd",
-            "from": "tests/test_diorama.gd"
+            "from": "tests/test_actor_gate.gd"
           },
           "files": 15
         },
@@ -5322,6 +5448,13 @@
           "by": "stage/iso/iso_world.gd",
           "call": "file_exists",
           "confidence": "ast",
+          "target": "fixtures"
+        },
+        {
+          "by": "tests/test_event_manifest.gd",
+          "call": "file_exists",
+          "confidence": "ast",
+          "fromTests": true,
           "target": "fixtures"
         },
         {
@@ -5357,7 +5490,63 @@
           "foundBy": "tools/headless.gd",
           "job": "headless",
           "matched": true,
+          "path": "tests/test_actor_gate.gd",
+          "runKind": "executes",
+          "via": "tools/headless.gd",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "foundBy": "tools/headless.gd",
+          "job": "headless",
+          "matched": true,
+          "path": "tests/test_cross_repo_play.gd",
+          "runKind": "executes",
+          "via": "tools/headless.gd",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "foundBy": "tools/headless.gd",
+          "job": "headless",
+          "matched": true,
           "path": "tests/test_diorama.gd",
+          "runKind": "executes",
+          "via": "tools/headless.gd",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "foundBy": "tools/headless.gd",
+          "job": "headless",
+          "matched": true,
+          "path": "tests/test_event_manifest.gd",
+          "runKind": "executes",
+          "via": "tools/headless.gd",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "foundBy": "tools/headless.gd",
+          "job": "headless",
+          "matched": true,
+          "path": "tests/test_fallback_rendering.gd",
           "runKind": "executes",
           "via": "tools/headless.gd",
           "when": {
@@ -5558,7 +5747,7 @@
           }
         }
       ],
-      "runsCount": 15,
+      "runsCount": 19,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5575,7 +5764,11 @@
         {
           "job": "headless",
           "ran": [
+            "tests/test_actor_gate.gd",
+            "tests/test_cross_repo_play.gd",
             "tests/test_diorama.gd",
+            "tests/test_event_manifest.gd",
+            "tests/test_fallback_rendering.gd",
             "tests/test_felt_juice.gd",
             "tests/test_felt_mixer.gd",
             "tests/test_felt_voice.gd",
@@ -5890,8 +6083,8 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "35725b35de7bee282b7e5f1882ca62e236a5b352",
-    "tracked": 687
+    "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
+    "tracked": 697
   },
   "landings": [
     {
@@ -5908,6 +6101,18 @@
           "confidence": "config"
         }
       ]
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_profile_policy.gd",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.md",
+      "writers": []
     },
     {
       "readers": [
@@ -9118,6 +9323,18 @@
       "writers": []
     },
     {
+      "readers": [
+        {
+          "by": "tests/test_event_manifest.gd",
+          "call": "file_exists",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "client/event_manifest.json",
+      "writers": []
+    },
+    {
       "readers": [],
       "target": "fixtures",
       "writers": [
@@ -9126,6 +9343,18 @@
           "confidence": "config"
         }
       ]
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_event_manifest.gd",
+          "call": "file_exists",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fixtures/handled_events_replay.json",
+      "writers": []
     },
     {
       "readers": [
@@ -9251,6 +9480,11 @@
           "by": "stage/playable.gd",
           "call": "file_exists",
           "confidence": "ast"
+        },
+        {
+          "by": "stage/playable.gd",
+          "call": "open",
+          "confidence": "ast"
         }
       ],
       "target": "stage",
@@ -9292,6 +9526,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_profile_policy.gd",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "tools/play.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/src/site-config.ts",
           "call": "literal",
           "confidence": "ast"
@@ -9304,6 +9550,6 @@
   "overlaps": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 26,
+  "testFiles": 33,
   "unassigned": []
 }
