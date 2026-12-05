@@ -7,8 +7,8 @@
   ],
   "authoredWritten": [
     {
-      "byPeople": 7,
-      "commits": 7,
+      "byPeople": 8,
+      "commits": 8,
       "place": ".github/upstream-pins.env",
       "writers": [
         ".github/workflows/bump-upstream-pins.yml"
@@ -67,7 +67,7 @@
         "tools"
       ],
       "target": "fixtures/",
-      "tests": 2,
+      "tests": 3,
       "writers": [
         ".github"
       ]
@@ -75,33 +75,73 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
-      "changed": 1,
+      "added": 10,
+      "changed": 31,
       "moved": 0,
-      "parts": 1,
+      "parts": 8,
       "removed": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "ci now also runs tests/test_actor_gate.gd, tests/test_cross_repo_play.gd, tests/test_event_manifest.gd and 1 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/test_actor_gate.gd",
+          "tests/test_cross_repo_play.gd",
+          "tests/test_event_manifest.gd",
+          "tests/test_fallback_rendering.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now read by tests/test_profile_policy.gd.",
+        "subjects": [
+          "README.md",
+          "tests/test_profile_policy.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "client/event_manifest.json is now read by tests/test_event_manifest.gd.",
+        "subjects": [
+          "client/event_manifest.json",
+          "tests/test_event_manifest.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "fixtures/handled_events_replay.json is now read by tests/test_event_manifest.gd.",
+        "subjects": [
+          "fixtures/handled_events_replay.json",
+          "tests/test_event_manifest.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-24; 1 file changed content.",
+        "sentence": "10 files added and 31 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1d9ac5be49f30b9b91f32241ab8d61d7096fe927",
-      "generatedAt": "2026-11-24T15:57:46.919Z"
+      "commit": "35725b35de7bee282b7e5f1882ca62e236a5b352",
+      "generatedAt": "2026-11-24T16:03:31.699Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "35725b35de7bee282b7e5f1882ca62e236a5b352",
+  "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly GDScript (39 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.",
+  "derived": "12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -111,7 +151,7 @@
       "found": [
         {
           "by": "tools/headless.gd",
-          "what": "the 13 test suites under tests/"
+          "what": "the 17 test suites under tests/"
         }
       ],
       "held": [
@@ -137,7 +177,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 13
+          "files": 17
         },
         {
           "boundary": "tools",
@@ -309,10 +349,10 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-24T16:03:31.699Z",
+  "generatedAt": "2026-12-05T18:53:03.294Z",
   "limits": [
     "1 import could not be resolved: `tools/sidecar_spawn.mjs` imports a path built at run time.",
-    "2 writes and 12 reads use paths built at run time and are not named here.",
+    "3 writes and 12 reads use paths built at run time and are not named here.",
     "4 writes go to places this repository does not track, so they are not listed as generated.",
     "5 writes and 3 reads go to a path their caller passes, not to this repository.",
     "2 writes go to a temporary directory, not to this repository.",
@@ -343,7 +383,7 @@
         "tools/play.mjs"
       ],
       "target": "fixtures/",
-      "tests": 2
+      "tests": 3
     }
   ],
   "repo": "mcp-tool-shop-org/ai-rpg-stage",
@@ -356,15 +396,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 26,
+  "testFiles": 33,
   "testedBy": {
     "assets": 0,
-    "client": 13,
-    "stage": 15,
-    "tools": 4
+    "client": 17,
+    "stage": 19,
+    "tools": 7
   },
   "testedCodeParts": 4,
-  "unnamedWrites": 2,
+  "unnamedWrites": 3,
   "unread": [
     {
       "place": "assets/dimetric/MANIFEST.json",

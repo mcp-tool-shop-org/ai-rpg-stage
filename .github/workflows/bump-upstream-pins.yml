@@ -103,7 +103,7 @@ jobs:
             printf 'This job pushes the branch and files an issue rather than opening the PR '
             printf 'itself, because the org has "Allow GitHub Actions to create and approve pull '
             printf 'requests" disabled. That is a sensible default and not worth changing for '
-            printf 'this; if it is ever enabled, the last step here can become a gh pr create.\n\n'
+            printf 'this; if it is ever enabled, the last step here could open the PR directly instead.\n\n'
             printf 'These pins exist because the Export Salt Road step generates '
             printf 'stage/fixtures/world.tscn from the world-forge exporter. Floating them made '
             printf 'the suite measure a moving target. CI has been dispatched against the '
