@@ -75,71 +75,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 10,
-      "changed": 31,
+      "added": 0,
+      "assigned": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 8,
-      "removed": 0
+      "parts": 1,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "ci now also runs tests/test_actor_gate.gd, tests/test_cross_repo_play.gd, tests/test_event_manifest.gd and 1 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/test_actor_gate.gd",
-          "tests/test_cross_repo_play.gd",
-          "tests/test_event_manifest.gd",
-          "tests/test_fallback_rendering.gd"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now read by tests/test_profile_policy.gd.",
-        "subjects": [
-          "README.md",
-          "tests/test_profile_policy.gd"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "client/event_manifest.json is now read by tests/test_event_manifest.gd.",
-        "subjects": [
-          "client/event_manifest.json",
-          "tests/test_event_manifest.gd"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "fixtures/handled_events_replay.json is now read by tests/test_event_manifest.gd.",
-        "subjects": [
-          "fixtures/handled_events_replay.json",
-          "tests/test_event_manifest.gd"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "10 files added and 31 changed content, across 8 parts.",
+        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "35725b35de7bee282b7e5f1882ca62e236a5b352",
-      "generatedAt": "2026-11-24T16:03:31.699Z"
+      "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
+      "generatedAt": "2026-12-05T18:53:03.294Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
+  "commit": "330dee6c0eab5058f93a06ba336a5df408e45d13",
   "defaultBranch": "main",
   "derived": "12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
@@ -328,7 +290,7 @@
       "to": "stage"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "assets/dimetric/MANIFEST.json",
@@ -349,7 +311,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:53:03.294Z",
+  "generatedAt": "2026-12-05T19:35:04.402Z",
   "limits": [
     "1 import could not be resolved: `tools/sidecar_spawn.mjs` imports a path built at run time.",
     "3 writes and 12 reads use paths built at run time and are not named here.",
