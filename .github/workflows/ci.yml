@@ -33,7 +33,18 @@ on:
       - 'atlas/**'
   workflow_dispatch:
 
-# Concurrency is on the `headless` job, not here. See the note on the job.
+# Supersede superseded runs per ref. Keyed on `github.ref` (`refs/heads/<branch>`
+# on branch push/dispatch, `refs/tags/<tag>` on a tag, `refs/pull/<n>/merge` on
+# pull_request) so a push and the same-repo pull_request it opens land in
+# DIFFERENT groups: the same-repo pull_request run, whose `headless` job the `if:`
+# below skips, never shares this group with the push run doing the testing, and
+# each fork PR gets its own group instead of colliding with `main`. `headless` is
+# the only job, so a workflow-level block scopes identically to the old job-level
+# one. On `main`, `cancel-in-progress: false` keeps one active plus at most one
+# pending run; branch and PR runs cancel their own older runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -87,25 +98,6 @@ jobs:
     # every PR event: earlier watched commits ran on push, merging to `main`
     # evaluates `main^..main`, and `workflow_dispatch` can run on demand.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
-    # This block sits on the job, not the workflow. Workflow-level concurrency
-    # claims the group for the whole run before `if:` above is evaluated, so the
-    # same-repo pull_request run, whose job is about to be skipped, cancelled the
-    # push run that was doing the testing (PR #15, commit 29636c5, run
-    # 37002057345). A job's concurrency only applies when the job runs, so the
-    # skipped job no longer takes the group.
-    #
-    # Keyed on `github.ref` (`refs/heads/<branch>` on branch push/dispatch,
-    # `refs/tags/<tag>` on tag push or tag-targeted workflow_dispatch, and
-    # `refs/pull/<n>/merge` on pull_request) so each fork PR gets its own group
-    # instead of colliding with `main` or another fork's same-named branch.
-    # On `main`, `cancel-in-progress: false` keeps one active run plus at most
-    # one pending run in the group: two quick merges both run, while a third
-    # merge pushed before the first completes supersedes the pending second run
-    # (whose state remains covered in the third merge commit); branch and PR runs
-    # cancel their own older runs.
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
-      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v5
         with:
