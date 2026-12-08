@@ -11,15 +11,16 @@ Fixes land on `main` and ship in the next 1.x release.
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please report vulnerabilities privately rather than opening a public issue:
+
+- **GitHub Security Advisories (preferred):** [https://github.com/mcp-tool-shop-org/ai-rpg-stage/security/advisories/new](https://github.com/mcp-tool-shop-org/ai-rpg-stage/security/advisories/new)
+- **Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability
 - Steps to reproduce
 - Version or commit affected
 - Potential impact
-
-Please report privately rather than opening a public issue.
 
 ### Response timeline
 

@@ -219,7 +219,7 @@ def ground_material(variant, seed):
         nt.links.new(puddle.outputs["Fac"], sheen_ramp.inputs["Fac"])
         nt.links.new(sheen_ramp.outputs["Color"], sheen.inputs[0])
         nt.links.new(mix2.outputs[2], sheen.inputs[6])
-        nt.links.remove(next(l for l in nt.links if l.to_node == mix and l.to_socket == mix.inputs[6]))
+        nt.links.remove(next(link for link in nt.links if link.to_node == mix and link.to_socket == mix.inputs[6]))
         nt.links.new(sheen.outputs[2], mix.inputs[6])
     elif variant == "stone":
         vor = nt.nodes.new("ShaderNodeTexVoronoi")
@@ -464,7 +464,7 @@ def main():
     if args.save and not os.path.isabs(args.save):
         args.save = os.path.normpath(os.path.join(args.out, args.save))
     os.makedirs(args.out, exist_ok=True)
-    scene, ver = fresh_scene()
+    scene, _ver = fresh_scene()
     if hasattr(scene, "eevee"):
         scene.eevee.taa_render_samples = args.samples
     res_x = PX_PER_TILE_W // 2 * (n + m)      # 128·(n+m)
@@ -475,7 +475,7 @@ def main():
     if args.scene in ("calibration", "ground"):
         res_y = PX_PER_TILE_H // 2 * (n + m)  # 64·(n+m): the diamond exactly fills the frame
         cam = add_camera(scene, n, m, res_x, res_y)
-        sun, sun_euler = add_sun(scene)
+        _sun, sun_euler = add_sun(scene)
         if args.scene == "calibration":
             mat = flat_material("Calibration", (0.62, 0.62, 0.62))
             add_plane(scene, n, m, 1.0, mat)
@@ -498,9 +498,9 @@ def main():
             objs, light_point = build_prop(scene, args.prop)
         # provisional frame, measure, then size K and shift the foot to the bottom
         cam = add_camera(scene, n, m, res_x, PX_PER_TILE_H * max(n, m))
-        sun, sun_euler = add_sun(scene)
+        _, sun_euler = add_sun(scene)
         bpy.context.view_layer.update()          # scale/location set via properties are lazy until this
-        lo, hi = screen_extent(scene, cam, objs)
+        _lo, hi = screen_extent(scene, cam, objs)
         v_foot = world_to_camera_view(scene, cam, Vector((n, 0.0, 0.0))).y   # the cell's near vertex, pinned at the bottom
         height_px = (hi - v_foot) * scene.render.resolution_y
         k = max(max(n, m), math.ceil((height_px + 6) / PX_PER_TILE_H))

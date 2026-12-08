@@ -33,15 +33,27 @@ def andon_of(png):
     for cand in (os.path.splitext(png)[0] + ".andon.json", os.path.splitext(png)[0] + ".json",
                  os.path.join(os.path.dirname(png), "calibration_andon.json")):
         if os.path.isfile(cand):
-            d = load(cand)
-            if d.get("file", "").replace("\\", "/").endswith(os.path.basename(png)) or "calibration" in cand:
+            try:
+                d = load(cand)
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                continue
+            if not isinstance(d, dict):
+                continue
+            file_val = d.get("file", "")
+            if (isinstance(file_val, str) and file_val.replace("\\", "/").endswith(os.path.basename(png))) or "calibration" in cand:
                 return cand, d
     return None, None
 
 
 def render_of(png):
     cand = os.path.splitext(png)[0] + ".render.json"
-    return load(cand) if os.path.isfile(cand) else {}
+    if not os.path.isfile(cand):
+        return {}
+    try:
+        r = load(cand)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+    return r if isinstance(r, dict) else {}
 
 
 def main():

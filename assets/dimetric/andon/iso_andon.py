@@ -110,8 +110,7 @@ def _checker_score(rgb: np.ndarray, alpha: np.ndarray, cell: int, tile: int = 64
                 continue
             tn = (t - t.mean()) / sd
             r = max(abs((tn * p).mean()) for p in pats)
-            if r > best:
-                best = r
+            best = max(best, r)
     return float(best)
 
 
@@ -124,19 +123,19 @@ def gate(path: str, kind: str, footprint: tuple[int, int] | None, slab: bool = F
         g[str(num)] = {"ok": bool(ok), "detail": detail}
 
     try:
-        im = Image.open(path)
-        mode = im.mode
-        im.load()
-    except Exception as e:  # noqa: BLE001
+        with Image.open(path) as im:
+            mode = im.mode
+            im.load()
+            w, h = im.size
+            arr = np.asarray(im.convert("RGBA"))
+    except Exception as e:
         out["decode_error"] = str(e)
         return out
     meas["mode"] = mode
-    w, h = im.size
     meas["size"] = [w, h]
 
     # Gate 0 — format
     rec(0, mode == "RGBA", f"decoded mode {mode} (need RGBA)")
-    arr = np.asarray(im.convert("RGBA"))
     a = arr[:, :, 3]
     rgb = arr[:, :, :3]
     opaque = a > OPAQUE_T
@@ -144,6 +143,8 @@ def gate(path: str, kind: str, footprint: tuple[int, int] | None, slab: bool = F
 
     n_m = footprint or (1, 1)
     N, M = n_m
+    if N <= 0 or M <= 0:
+        raise ValueError(f"footprint dimensions must be >= 1, got {n_m}")
 
     # Gate 1 — opaque ratio
     ratio = float(opaque.mean())
@@ -250,11 +251,17 @@ def gate(path: str, kind: str, footprint: tuple[int, int] | None, slab: bool = F
     resize_note = "no .import sidecar; dimensions gated by 6"
     ok9 = True
     if os.path.isfile(imp):
-        txt = open(imp, encoding="utf-8", errors="replace").read()
+        with open(imp, encoding="utf-8", errors="replace") as fh:
+            txt = fh.read()
         if "process/size_limit=" in txt:
-            val = txt.split("process/size_limit=")[1].split()[0]
-            ok9 = val.strip() == "0"
-            resize_note = f".import size_limit={val}"
+            after = txt.split("process/size_limit=", 1)[1].split()
+            if after:
+                val = after[0]
+                ok9 = val.strip() == "0"
+                resize_note = f".import size_limit={val}"
+            else:
+                ok9 = False
+                resize_note = ".import size_limit=<missing>"
     rec(9, ok9 and ok6, resize_note + ("" if ok6 else "; dimensions wrong so Godot would draw the wrong size"))
 
     out["pass"] = all(v["ok"] for v in g.values())
@@ -273,7 +280,12 @@ def main() -> int:
     kind = args.kind or _kind_from_name(args.png)
     fp = None
     if args.footprint:
-        n, m = [int(x) for x in args.footprint.split(",")]
+        parts = args.footprint.split(",")
+        if len(parts) != 2:
+            ap.error("--footprint must be N,M")
+        n, m = (int(x) for x in parts)
+        if n <= 0 or m <= 0:
+            ap.error("--footprint dimensions must be >= 1")
         fp = (n, m)
     res = gate(args.png, kind, fp, slab=args.slab)
     log = args.json or (os.path.splitext(args.png)[0] + ".andon.json")

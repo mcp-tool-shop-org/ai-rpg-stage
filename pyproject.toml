@@ -1,0 +1,47 @@
+[project]
+name = "ai-rpg-stage"
+version = "1.0.0"
+description = "Headless Godot 4 client stage and asset-gate tooling for ai-rpg-engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0,<3",
+    "pillow>=13.0,<14",
+]
+
+[project.optional-dependencies]
+fuzz = [
+    "atheris>=2.3.0; sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-W", "error"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [".godot", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "SIM", "RUF", "PLR"]
+ignore = [
+    "E501",
+    "E402",
+    "E701",
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "PLR0917",
+    "PLR2004",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]

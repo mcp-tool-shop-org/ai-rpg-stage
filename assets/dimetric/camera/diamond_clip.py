@@ -17,6 +17,8 @@ from PIL import Image
 
 
 def diamond_alpha(w: int, h: int, ss: int = 4, feather: float = 1.0) -> np.ndarray:
+    if w <= 0 or h <= 0 or ss <= 0 or feather <= 0:
+        raise ValueError("w, h, ss, and feather must be positive")
     hw, hh = w / 2.0, h / 2.0
     ys, xs = np.mgrid[0:h * ss, 0:w * ss]
     x = (xs + 0.5) / ss - hw
@@ -35,9 +37,10 @@ def main() -> int:
     ap.add_argument("dst")
     ap.add_argument("--feather", type=float, default=1.0)
     args = ap.parse_args()
-    im = Image.open(args.src).convert("RGBA")
-    arr = np.asarray(im).astype(np.float32)
-    w, h = im.size
+    with Image.open(args.src) as src_im:
+        im = src_im.convert("RGBA")
+        arr = np.asarray(im).astype(np.float32)
+        w, h = im.size
     mask = diamond_alpha(w, h, feather=args.feather)
     arr[:, :, 3] = arr[:, :, 3] * mask
     out = Image.fromarray(np.clip(arr + 0.5, 0, 255).astype(np.uint8), "RGBA")
