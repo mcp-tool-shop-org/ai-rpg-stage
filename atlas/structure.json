@@ -9,20 +9,28 @@
       "externals": 0,
       "files": [
         {
+          "hash": "bbf9909a1bb4797b193ff7b70b2d93c29eaff593c2f0b1c9f6aa46e804e8da6c",
+          "path": ".github/dependabot.yml"
+        },
+        {
           "hash": "0f5eca37fbc4489bd27a1463939f5e16aceff29820704a0279f90364b8e70abc",
           "path": ".github/upstream-pins.env"
         },
         {
-          "hash": "39f36420969087c9081d2a4703de8b3a4bb6c4dd5c80639dd63cfca494b984d2",
+          "hash": "a8bef8d620ac048a235f74d131a1d0500b63c022bf447053e383d27d135c8d56",
           "path": ".github/workflows/bump-upstream-pins.yml"
         },
         {
-          "hash": "58a55348714901eccb45af54948359c899788de481fc11fa7c110dee07bd783f",
+          "hash": "b5baa2cc3d851da10b6622ed65a04e421a0d80e918e635a83e12c72c5735dfde",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "21c840c62f9c321d1004f348e1a5804cd6bfd85a640ddb1f5458239f37da84f0",
+          "hash": "830d78a8a2f5cbe1172191e7a285bf9dfcfdac8fc019b35d1f050d1a08037edf",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "76786d888270ccb9380a34b4cde7a265b87c01156bc0e243a4bcba7654364eae",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -1827,7 +1835,19 @@
             "rel",
             "render_of"
           ],
-          "hash": "a4fb04fea8403318c1d804a9ddfb485fcfaebc3abdce1e3e4687d62f5276bdc5",
+          "failurePaths": [
+            {
+              "in": "andon_of",
+              "kind": "except",
+              "line": 38
+            },
+            {
+              "in": "render_of",
+              "kind": "except",
+              "line": 54
+            }
+          ],
+          "hash": "a365a886cc4b700708950e1ccd3242e6e3af0b5a899d58ce1e52ba05a87150cf",
           "path": "assets/dimetric/andon/build_manifest.py"
         },
         {
@@ -1843,10 +1863,15 @@
             {
               "in": "gate",
               "kind": "except",
-              "line": 130
+              "line": 131
+            },
+            {
+              "in": "gate",
+              "kind": "raise",
+              "line": 147
             }
           ],
-          "hash": "b94f2234de038743dec29e8719f4ce493ef81d69640359b60ac7b3d295522a3e",
+          "hash": "314599486e6c9c430b75a480cb614dc2701cf37da07064a9e137971f767dd007",
           "path": "assets/dimetric/andon/iso_andon.py"
         },
         {
@@ -1872,11 +1897,16 @@
           ],
           "failurePaths": [
             {
+              "in": "diamond_alpha",
               "kind": "raise",
-              "line": 52
+              "line": 21
+            },
+            {
+              "kind": "raise",
+              "line": 55
             }
           ],
-          "hash": "92ca5584d853cdd243f63f2a4956f1faff5d83bd3f15bda2778e8e626cb4167c",
+          "hash": "67f582f1d5a0295b53b1f358345a17a6dbdd33dbe7f7422d799c531f8805cb4f",
           "path": "assets/dimetric/camera/diamond_clip.py"
         },
         {
@@ -1904,7 +1934,7 @@
               "line": 67
             }
           ],
-          "hash": "aa15b41361f32a5938d991caf949f597f5d04ae26536166f574216bdc0ed0cfc",
+          "hash": "38a58d274888e2fa8e41eb085dcff0eb18348398c79aee578530301d81705cba",
           "path": "assets/dimetric/camera/dimetric_60_45.py"
         },
         {
@@ -2205,7 +2235,19 @@
             "main",
             "read"
           ],
-          "hash": "2a7b4f93ce18f750444a69a84883ff8fe73ef6da795f7857998716b3a1b16a9f",
+          "failurePaths": [
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 58
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 81
+            }
+          ],
+          "hash": "f5877c46c9d18696ed1ee92b1220d92e4437c2d5090914d2bca98029a9685f53",
           "path": "assets/felt/andon_wav.py"
         },
         {
@@ -2271,7 +2313,24 @@
             "t",
             "write_wav"
           ],
-          "hash": "549c4d8d12d6a22ca37a40e3612fd065b69bf861facff450bc31767bd22b272b",
+          "failurePaths": [
+            {
+              "in": "lowpass",
+              "kind": "raise",
+              "line": 44
+            },
+            {
+              "in": "make_loop",
+              "kind": "raise",
+              "line": 71
+            },
+            {
+              "in": "make_loop",
+              "kind": "raise",
+              "line": 73
+            }
+          ],
+          "hash": "7e7af074de40a283f13115522e6c4f36eb5a6497048f86e41a864d9b552c404a",
           "path": "assets/felt/synth_felt_pack.py"
         },
         {
@@ -2307,14 +2366,14 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 2,
           "where": [
             "caller"
           ],
           "writes": 5
         }
       ],
-      "outsideReads": 1,
+      "outsideReads": 2,
       "outsideWrites": 5,
       "role": "code",
       "testedBy": 0,
@@ -3123,6 +3182,9 @@
       "name": "client",
       "origin": "authored",
       "role": "code",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 17,
       "unresolvedSites": 0
     },
@@ -3260,11 +3322,89 @@
       "externals": 0,
       "files": [
         {
+          "hash": "654558ad7fffd977e3cc6ef29c795375264a8899a4d285dc5a5a51ba13630e66",
+          "noStatements": true,
+          "path": "fuzz/__init__.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 34
+            },
+            {
+              "in": "_fuzz_diamond_clip",
+              "kind": "except",
+              "line": 155
+            },
+            {
+              "in": "_fuzz_diamond_clip",
+              "kind": "raise",
+              "line": 157
+            },
+            {
+              "in": "_fuzz_synth_felt",
+              "kind": "raise",
+              "line": 226
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 265
+            }
+          ],
+          "hash": "ac58b57d9764f6c09e7e2c869f9b317f8403b061fb25654ec54aba5f9b77749f",
+          "path": "fuzz/fuzz_ai_rpg_stage.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedNamed": [
+        {
+          "path": "fuzz/fuzz_ai_rpg_stage.py",
+          "specifier": "andon_wav",
+          "why": "unplaced"
+        },
+        {
+          "path": "fuzz/fuzz_ai_rpg_stage.py",
+          "specifier": "build_manifest",
+          "why": "unplaced"
+        },
+        {
+          "path": "fuzz/fuzz_ai_rpg_stage.py",
+          "specifier": "diamond_clip",
+          "why": "unplaced"
+        }
+      ],
+      "unresolvedSites": 10
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "6b86fdfd14351d78b43a9b62106311fe6d3d0cd137393fc87a30ebbbf05bad49",
           "path": ".gitattributes"
         },
         {
-          "hash": "01520268a7001a169a2cea418489ecc640997b33e123b4e03dfb36471b9036a7",
+          "hash": "ad3325081b9f664609075421499a2b4e743920f6e53cc58d7e258c73a35a1b37",
           "path": ".gitignore"
         },
         {
@@ -3274,6 +3414,10 @@
         {
           "hash": "2603bd6d10e44f53fce943d26f4f15ec92b294cf1833aa8baed15f9f57354ed1",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "5d35303d891ac07c53bf76f7f5c2755d5beffb010a16298754824359a8e34ed7",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "eb4d87e8ad095f9c0cfc1c8bd13910b695bd39bd5e5972064f8b5027df6a3bdc",
@@ -3300,7 +3444,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "d84276d0adcc3599797e0bf34a4b71228ece934d06a78660005be9cf8febb055",
+          "hash": "0b2631ad95979947644e35430f525518e91732955ae579346a25bad934df9ea7",
           "path": "README.md"
         },
         {
@@ -3316,7 +3460,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "814602b288f4d47deb97fed4bb6904832c9780ea322600e163f5f63f9875c43c",
+          "hash": "6ec04aed5cfca70c1e714ce5947da6689dd662934f2bfe7ba0691d733dd2bc89",
           "path": "SECURITY.md"
         },
         {
@@ -3326,6 +3470,14 @@
         {
           "hash": "9c3fc87545e82193776fe449d67dde1b89842950c093e68f3f2ae8e37d143778",
           "path": "project.godot"
+        },
+        {
+          "hash": "0a2a67a22310143a2a1e4d8ecab11d62211d6d504abcc7bfe78ee7611469a624",
+          "path": "pyproject.toml"
+        },
+        {
+          "hash": "6e7dab32202a0a94535e553f4a515809678f5d83a6393899fb27ea3f8c49a4d8",
+          "path": "uv.lock"
         },
         {
           "hash": "9e4044e717534df91a8054115301508ee728b519c18eb9bb5fa08ef1c7cd797b",
@@ -4755,6 +4907,9 @@
       "name": "stage",
       "origin": "authored",
       "role": "code",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 19,
       "unresolvedSites": 0
     },
@@ -4958,6 +5113,28 @@
         },
         {
           "exports": [
+            "test_andon_wav_zero_frames_and_odd_bytes",
+            "test_build_manifest_handles_non_dict_and_corrupt_json",
+            "test_committed_dimetric_plates_pass_andon",
+            "test_committed_felt_pack_passes_andon",
+            "test_deterministic_prng_corpus",
+            "test_diamond_clip_guards",
+            "test_empty_input",
+            "test_iso_andon_import_missing_size_limit_value",
+            "test_iso_andon_rejects_non_positive_footprint",
+            "test_synth_felt_guards",
+            "test_targeted_edge_cases"
+          ],
+          "hash": "8fabb00b2c15664e6f509fcf4a238bf57e40efe320801496f7dd898ef228cfb5",
+          "importsFiles": [
+            "fuzz/fuzz_ai_rpg_stage.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "run"
           ],
           "hash": "cd0b3e2772d269f3d8e5d4dabaa3b28ae90cd53d21691f5df1d96ffca6ceb1ac",
@@ -5129,6 +5306,9 @@
       "name": "tests",
       "origin": "authored",
       "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 0,
       "unresolvedSites": 0
     },
@@ -5308,6 +5488,9 @@
       "outsideReads": 2,
       "outsideWrites": 2,
       "role": "code",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 7,
       "unresolvedNamed": [
         {
@@ -5379,6 +5562,7 @@
       "name": "Bump upstream pins",
       "permissions": [
         "actions:write",
+        "contents:read",
         "contents:write",
         "issues:write"
       ],
@@ -5424,8 +5608,32 @@
       "usesWorkflowToken": true
     },
     {
-      "checksCount": 0,
+      "checksCount": 4,
       "commands": [
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install locked Python dependencies"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            "uv"
+          ],
+          "step": "Lint Python tooling and tests"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            "uv"
+          ],
+          "step": "Run Python fuzz corpus and asset gate tests"
+        },
         {
           "job": "headless",
           "programs": [
@@ -5539,6 +5747,22 @@
       "jobs": [
         {
           "basis": "declared",
+          "name": "python",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "headless",
           "runsOn": [
             {
@@ -5591,14 +5815,24 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "assets",
+          "depth": 0,
+          "files": 6
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "tools",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "client",
@@ -5683,6 +5917,48 @@
         }
       ],
       "runs": [
+        {
+          "directory": true,
+          "job": "python",
+          "matched": true,
+          "path": "assets/",
+          "runKind": "checks",
+          "via": "ruff",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "directory": true,
+          "job": "python",
+          "matched": true,
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "ruff",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "directory": true,
+          "job": "python",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "pytest pyproject.toml",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
         {
           "foundBy": "tools/headless.gd",
           "job": "headless",
@@ -5942,9 +6218,35 @@
             ],
             "fork": true
           }
+        },
+        {
+          "job": "python",
+          "matched": true,
+          "path": "tools/iso_andon.py",
+          "runKind": "checks",
+          "via": "ruff",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
+        },
+        {
+          "job": "python",
+          "matched": true,
+          "path": "tools/iso_make_proof_kit.py",
+          "runKind": "checks",
+          "via": "ruff",
+          "when": {
+            "also": [
+              "push"
+            ],
+            "fork": true
+          }
         }
       ],
-      "runsCount": 19,
+      "runsCount": 24,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5958,6 +6260,13 @@
       },
       "stages": [],
       "tests": [
+        {
+          "config": "pyproject.toml",
+          "files": 18,
+          "job": "python",
+          "runner": "pytest",
+          "step": "Run Python fuzz corpus and asset gate tests"
+        },
         {
           "job": "headless",
           "ran": [
@@ -5995,11 +6304,14 @@
             "client/**",
             "entities/**",
             "fixtures/**",
+            "fuzz/**",
             "project.godot",
+            "pyproject.toml",
             "stage/**",
             "tests/**",
             "tools/**",
-            "transitions/**"
+            "transitions/**",
+            "uv.lock"
           ]
         },
         {
@@ -6012,22 +6324,37 @@
             "client/**",
             "entities/**",
             "fixtures/**",
+            "fuzz/**",
             "project.godot",
+            "pyproject.toml",
             "stage/**",
             "tests/**",
             "tools/**",
-            "transitions/**"
+            "transitions/**",
+            "uv.lock"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "python",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked Python dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/cache",
         "actions/checkout",
         "actions/setup-node",
-        "actions/upload-artifact"
+        "actions/upload-artifact",
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": false
     },
@@ -6182,6 +6509,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 11 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -6264,6 +6660,12 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "stage"
     },
     {
@@ -6280,8 +6682,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "330dee6c0eab5058f93a06ba336a5df408e45d13",
-    "tracked": 697
+    "commit": "909f0e2c24bef1be77bf737227a2a1ec3caae8be",
+    "tracked": 705
   },
   "landings": [
     {
@@ -6301,6 +6703,11 @@
     },
     {
       "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
         {
           "by": "tests/test_profile_policy.gd",
           "call": "literal",
@@ -8704,7 +9111,14 @@
       "writers": []
     },
     {
-      "readers": [],
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
       "target": "assets/dimetric/MANIFEST.json",
       "writers": [
         {
@@ -8741,6 +9155,11 @@
           "by": "assets/dimetric/MANIFEST.json",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/fuzz_ai_rpg_stage.py",
+          "call": "literal",
+          "confidence": "ast"
         }
       ],
       "target": "assets/dimetric/andon",
@@ -8779,6 +9198,11 @@
           "by": "assets/dimetric/MANIFEST.json",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/fuzz_ai_rpg_stage.py",
+          "call": "literal",
+          "confidence": "ast"
         }
       ],
       "target": "assets/dimetric/camera",
@@ -9357,11 +9781,16 @@
     {
       "readers": [
         {
-          "by": "assets/felt/andon_wav.py",
-          "call": "open",
+          "by": "fuzz/fuzz_ai_rpg_stage.py",
+          "call": "literal",
           "confidence": "ast"
         }
       ],
+      "target": "assets/felt",
+      "writers": []
+    },
+    {
+      "readers": [],
       "target": "assets/felt/MANIFEST.json",
       "writers": [
         {
@@ -9641,6 +10070,17 @@
     {
       "readers": [
         {
+          "by": "CONTRIBUTING.md",
+          "call": "--extra",
+          "confidence": "text"
+        }
+      ],
+      "target": "fuzz",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "verify.sh",
           "call": "literal",
           "confidence": "text"
@@ -9811,6 +10251,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 33,
+  "testFiles": 34,
   "unassigned": []
 }

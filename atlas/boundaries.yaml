@@ -28,6 +28,10 @@ boundaries:
     globs:
       - fixtures/**
     role: data
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test
   - name: root
     globs:
       - "*"

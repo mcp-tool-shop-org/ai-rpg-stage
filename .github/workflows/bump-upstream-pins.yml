@@ -28,16 +28,18 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
-  issues: write         # Actions may open issues; it may NOT open PRs (org setting)
-  actions: write        # to dispatch ci.yml on the branch — see the last step
+  contents: read
 
 jobs:
   bump:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write         # Actions may open issues; it may NOT open PRs (org setting)
+      actions: write        # to dispatch ci.yml on the branch — see the last step
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Resolve upstream tips and compare against the pins
         id: check

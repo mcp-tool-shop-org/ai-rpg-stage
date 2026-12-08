@@ -11,6 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://mcp-tool-shop-org.github.io/ai-rpg-stage/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page"></a>
   <a href="https://mcp-tool-shop-org.github.io/ai-rpg-stage/handbook/"><img src="https://img.shields.io/badge/Handbook-read-orange" alt="Handbook"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/ai-rpg-stage"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/ai-rpg-stage/badge" alt="OpenSSF Scorecard"></a>
 </p>
 
 <p align="center"><em>A Godot 4 client for a simulation it does not own.</em></p>

@@ -26,6 +26,11 @@ site/.astro/
 site/dist/
 site/node_modules/
 .polyglot-cache.json
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
 
 # Local build log of the plate library (carries this machine's paths). Never tracked.
 assets/dimetric/RECEIPT.md

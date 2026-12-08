@@ -24,12 +24,14 @@ rng = np.random.default_rng(71)  # the seed every proof in the repo uses
 
 
 def t(seconds: float) -> np.ndarray:
-    return np.arange(int(round(seconds * SR))) / SR
+    return np.arange(max(0, round(seconds * SR))) / SR
 
 
 def env(n: int, attack: float, release: float) -> np.ndarray:
-    a = max(1, int(attack * SR))
-    r = max(1, int(release * SR))
+    if n <= 0:
+        return np.zeros(0, dtype=float)
+    a = max(1, min(n, int(attack * SR)))
+    r = max(1, min(n, int(release * SR)))
     e = np.ones(n)
     e[:a] = np.linspace(0, 1, a)
     e[-r:] = np.linspace(1, 0, r)
@@ -38,6 +40,8 @@ def env(n: int, attack: float, release: float) -> np.ndarray:
 
 def lowpass(x: np.ndarray, cutoff: float, order: int = 2) -> np.ndarray:
     """One-pole IIR applied `order` times (no scipy)."""
+    if cutoff <= 0:
+        raise ValueError("cutoff must be > 0")
     rc = 1.0 / (2 * math.pi * cutoff)
     alpha = (1.0 / SR) / (rc + 1.0 / SR)
     y = x.copy()
@@ -63,10 +67,15 @@ def make_loop(y: np.ndarray, n: int, fade_s: float = 0.25) -> np.ndarray:
     into the true head y[0:fade]: at the wrap the signal continues as recorded, then eases into
     the head over `fade`. (The earlier version blended the tail into the head, which made the last
     sample land on y[fade-1] and still jump to y[0]: measured 0.23 full-scale at the seam.)"""
-    fade = int(fade_s * SR)
+    if n <= 0:
+        raise ValueError("n must be > 0")
+    if len(y) < n:
+        raise ValueError("input signal shorter than loop length n")
+    fade = max(0, min(int(fade_s * SR), len(y) - n, n))
     loop = y[:n].copy()
-    r = np.linspace(0.0, 1.0, fade)
-    loop[:fade] = y[n:n + fade] * (1.0 - r) + y[:fade] * r
+    if fade > 0:
+        r = np.linspace(0.0, 1.0, fade)
+        loop[:fade] = y[n:n + fade] * (1.0 - r) + y[:fade] * r
     return loop
 
 
@@ -106,6 +115,8 @@ def sting(seconds: float, f0: float, f1: float, kind: str) -> np.ndarray:
 
 
 def normalise(x: np.ndarray, dbfs: float = -3.0) -> np.ndarray:
+    if len(x) == 0:
+        return x.copy()
     x = x - x.mean()                                   # DC block
     peak = float(np.max(np.abs(x))) or 1.0
     return x / peak * (10 ** (dbfs / 20))

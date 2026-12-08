@@ -57,6 +57,16 @@
         "tests"
       ],
       "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
       "name": "tools",
       "partLabel": "tools"
     },
@@ -75,35 +85,106 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 8,
       "assigned": 0,
-      "changed": 1,
+      "changed": 12,
       "moved": 0,
-      "parts": 1,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "tests now imports fuzz.",
+        "subjects": [
+          "tests",
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci's pull request trigger now also names `fuzz/**`, `pyproject.toml` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci's push trigger now also names `fuzz/**`, `pyproject.toml` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci now also runs tests/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by pyproject.toml.",
+        "subjects": [
+          "README.md",
+          "pyproject.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "assets/dimetric/MANIFEST.json is now read by tests/test_fuzz_corpus.py.",
+        "subjects": [
+          "assets/dimetric/MANIFEST.json",
+          "tests/test_fuzz_corpus.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "assets/dimetric/andon/ is now also read by fuzz/fuzz_ai_rpg_stage.py.",
+        "subjects": [
+          "assets/dimetric/andon/",
+          "fuzz/fuzz_ai_rpg_stage.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 3 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
+        "sentence": "8 files added and 12 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
-      "generatedAt": "2026-12-05T18:53:03.294Z"
+      "commit": "330dee6c0eab5058f93a06ba336a5df408e45d13",
+      "generatedAt": "2026-12-05T19:35:04.402Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "330dee6c0eab5058f93a06ba336a5df408e45d13",
+  "commit": "909f0e2c24bef1be77bf737227a2a1ec3caae8be",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.",
+  "derived": "13 parts, mostly GDScript (43 files), Python (11), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 5 doors; the busiest is ci, which reaches 7 parts. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -118,12 +199,18 @@
       ],
       "held": [
         {
-          "checks": [],
-          "checksMore": 0,
+          "checks": [
+            "assets/",
+            "fuzz/",
+            "tools/iso_andon.py",
+            "tools/iso_make_proof_kit.py"
+          ],
+          "checksMore": 1,
           "lead": "on a push, or a pull request from a fork",
           "runs": [
             "tools/check_ci_log.sh",
-            "tools/headless.gd"
+            "tools/headless.gd",
+            "tests/"
           ],
           "runsMore": 0,
           "when": "on a push, or a pull request from a fork"
@@ -137,14 +224,24 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "assets",
+          "depth": 0,
+          "files": 6
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "tools",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "client",
@@ -168,8 +265,8 @@
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 12 paths",
-        "on a push touching 12 paths",
+        "on a pull request touching 15 paths",
+        "on a push touching 15 paths",
         "or by hand"
       ]
     },
@@ -201,6 +298,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 11 * * 3`), Wednesday at 11:29 UTC",
         "or by hand"
       ]
     },
@@ -311,12 +431,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T19:35:04.402Z",
+  "generatedAt": "2026-12-08T12:54:39.583Z",
   "limits": [
-    "1 import could not be resolved: `tools/sidecar_spawn.mjs` imports a path built at run time.",
+    "11 imports could not be resolved: `fuzz/fuzz_ai_rpg_stage.py` imports `andon_wav`, which is no module on its import path and no declared dependency; `fuzz/fuzz_ai_rpg_stage.py` imports `build_manifest`, which is no module on its import path and no declared dependency; `fuzz/fuzz_ai_rpg_stage.py` imports `diamond_clip`, which is no module on its import path and no declared dependency; and 8 more.",
     "3 writes and 12 reads use paths built at run time and are not named here.",
     "4 writes go to places this repository does not track, so they are not listed as generated.",
-    "5 writes and 3 reads go to a path their caller passes, not to this repository.",
+    "5 writes and 4 reads go to a path their caller passes, not to this repository.",
     "2 writes go to a temporary directory, not to this repository.",
     "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -330,13 +450,14 @@
     "docs": "docs",
     "entities": "entities",
     "fixtures": "fixtures",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "site": "the site",
     "stage": "stage",
     "tests": "tests",
     "tools": "tools"
   },
-  "parts": 12,
+  "parts": 13,
   "readers": [
     {
       "readers": [
@@ -358,7 +479,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 33,
+  "testFiles": 34,
   "testedBy": {
     "assets": 0,
     "client": 17,
@@ -369,9 +490,9 @@
   "unnamedWrites": 3,
   "unread": [
     {
-      "place": "assets/dimetric/MANIFEST.json",
+      "place": "assets/felt/MANIFEST.json",
       "writers": [
-        "assets/dimetric/andon/build_manifest.py"
+        "assets/felt/synth_felt_pack.py"
       ]
     }
   ],
